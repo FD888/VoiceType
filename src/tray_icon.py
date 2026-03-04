@@ -117,16 +117,16 @@ class TrayIcon:
             ),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(
-                "📜 История",
+                "History",
                 self._history_clicked,
             ),
             pystray.MenuItem(
-                "⚙️ Настройки",
+                "Settings",
                 self._settings_clicked,
             ),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(
-                "❌ Выход",
+                "Quit",
                 self._quit_clicked,
             ),
         )
@@ -159,10 +159,10 @@ class TrayIcon:
 
             # Update tooltip
             tooltips = {
-                TrayState.READY: "VoiceType - Готов (зажмите клавишу для записи)",
-                TrayState.RECORDING: "VoiceType - Запись...",
-                TrayState.PROCESSING: "VoiceType - Обработка...",
-                TrayState.ERROR: "VoiceType - Ошибка",
+                TrayState.READY: "VoiceType - Ready",
+                TrayState.RECORDING: "VoiceType - Recording...",
+                TrayState.PROCESSING: "VoiceType - Processing...",
+                TrayState.ERROR: "VoiceType - Error",
             }
             self._icon.title = tooltips.get(state, "VoiceType")
 
@@ -176,7 +176,7 @@ class TrayIcon:
         self._icon = pystray.Icon(
             name="VoiceType",
             icon=self._create_icon_image(TrayState.READY),
-            title="VoiceType - Готов",
+            title="VoiceType - Ready",
             menu=self._create_menu(),
         )
 
